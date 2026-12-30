@@ -40,6 +40,20 @@ public class BallRampSpawner : MonoBehaviour
         }
     }
 
+    public void SpawnSingleBallOnRamp()
+    {
+        if (ballPrefab == null || spawnPoint == null) return;
+
+        GameObject spawnedBall = Instantiate(ballPrefab, spawnPoint.position, spawnPoint.rotation);
+        ballsInRamp.Add(spawnedBall);
+
+        BallRampFollower ballFollower = spawnedBall.GetComponent<BallRampFollower>();
+        if (ballFollower != null)
+        {
+            ballFollower.InitializePath(_rampPath);
+        }
+    }
+
     public void RemoveBallFromRamp()
     {
         foreach (GameObject ball in ballsInRamp)

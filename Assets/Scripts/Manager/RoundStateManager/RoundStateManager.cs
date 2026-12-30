@@ -99,10 +99,12 @@ public class RoundStateManager : MonoBehaviour
     
     public bool IsPinPlacementActive => currentState == pinPlacementState;
     public bool IsLeaderboardActive => currentState is LeaderboardState;
+    public bool HasStartedFromMenu => startedFromMenu;
     public bool HasSelectedBallForCurrentAttempt { get; private set; }
     public GamePauseController PauseController { get; private set; }
     public bool IsGameplayPaused => IsSceneReloadPending || (PauseController != null && PauseController.IsPaused);
     public bool IsGameplayInputBlocked => IsSceneReloadPending || leaderboardPaused ||
+        CheatMenuController.IsBlockingGameplayInput ||
         (PauseController != null && PauseController.IsGameplayInputBlocked);
     internal bool OwnsLeaderboardPause => leaderboardPaused;
     public bool CanPauseGameplay => isActiveAndEnabled && startedFromMenu && !leaderboardPaused && !IsSceneReloadPending &&

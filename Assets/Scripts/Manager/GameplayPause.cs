@@ -32,6 +32,7 @@ public static class GameplayPause
 
     public static bool IsInputBlocked(Component source)
     {
+        if (CheatMenuController.IsBlockingGameplayInput) return true;
         var manager = FindManager(source);
         return manager != null && manager.IsGameplayInputBlocked;
     }

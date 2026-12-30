@@ -207,6 +207,13 @@ public class ShopUIManager : MonoBehaviour
         }
     }
 
+    public void CheatRerollFree()
+    {
+        if (!IsShopOpen) return;
+        UpdateRerollCostByRound();
+        GenerateShopCards();
+    }
+
     private void GenerateShopCards()
     {
         _currentShopCards.Clear();
